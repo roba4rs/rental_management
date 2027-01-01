@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import Login from './pages/Login'
+import UploadTest from './components/UploadTest'
 
 const leaf = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 4c0 10-3 15-9 15-7 0-9-10-2-12 4-1 7 0 11-3Z"/><path d="M5 21 16 10"/></svg>
 const chevron = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -111,7 +112,12 @@ export default function App() {
               <Route key={path} path={path} element={
                 <>
                   <Screen en={en} am={am} />
-                  {path === '/settings' && <LogoutButton />}
+                  {path === '/settings' && (
+                    <>
+                      <UploadTest />
+                      <LogoutButton />
+                    </>
+                  )}
                 </>
               } />
             ))}
