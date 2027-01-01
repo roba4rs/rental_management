@@ -1,4 +1,7 @@
+import { useEffect, useState } from 'react'
 import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
+import { supabase } from './lib/supabase'
+import Login from './pages/Login'
 
 const leaf = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 4c0 10-3 15-9 15-7 0-9-10-2-12 4-1 7 0 11-3Z"/><path d="M5 21 16 10"/></svg>
 const chevron = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
@@ -77,7 +80,26 @@ function Screen({ en, am }) {
   )
 }
 
+function LogoutButton() {
+  return (
+    <button className="logout-button" onClick={() => supabase.auth.signOut({ scope: 'local' })}>
+      Log out · <span lang="am">ውጣ</span>
+    </button>
+  )
+}
+
 export default function App() {
+  // undefined = still checking, null = logged out
+  const [session, setSession] = useState(undefined)
+
+  useEffect(() => {
+    const { data } = supabase.auth.onAuthStateChange((_event, next) => setSession(next))
+    return () => data.subscription.unsubscribe()
+  }, [])
+
+  if (session === undefined) return null
+  if (!session) return <Login />
+
   return (
     <BrowserRouter>
       <Sidebar />
@@ -86,7 +108,12 @@ export default function App() {
         <main>
           <Routes>
             {TABS.map(({ path, en, am }) => (
-              <Route key={path} path={path} element={<Screen en={en} am={am} />} />
+              <Route key={path} path={path} element={
+                <>
+                  <Screen en={en} am={am} />
+                  {path === '/settings' && <LogoutButton />}
+                </>
+              } />
             ))}
           </Routes>
         </main>

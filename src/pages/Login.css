@@ -1,0 +1,11 @@
+.login { min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
+.login-card { width: 100%; max-width: 380px; display: grid; gap: 16px; background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 22px; }
+.login-card .welcome-am { margin-top: -14px; }
+.login-card label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; }
+/* 16px stops iPhones zooming in on focus */
+.login-card input { width: 100%; font: inherit; font-size: 16px; font-weight: 400; padding: 13px 14px; border: 1px solid var(--border); border-radius: 11px; background: var(--card); color: var(--foreground); }
+.login-card input:focus-visible { outline: 3px solid var(--primary); outline-offset: 1px; }
+.login-button { background: var(--primary); color: var(--primary-foreground); border-radius: 11px; padding: 14px; font-size: 15px; font-weight: 600; }
+.login-button:disabled { opacity: .6; cursor: default; }
+.login-error { background: var(--danger-soft); color: var(--danger); border-radius: 11px; padding: 10px 12px; }
+.login-error span { display: block; }
