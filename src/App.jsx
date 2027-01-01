@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react'
-import { BrowserRouter, Routes, Route, NavLink, useLocation } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, NavLink, Link, useLocation } from 'react-router-dom'
 import { supabase } from './lib/supabase'
 import Login from './pages/Login'
+import NewRental from './pages/NewRental'
 import UploadTest from './components/UploadTest'
 
 const leaf = <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.65" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 4c0 10-3 15-9 15-7 0-9-10-2-12 4-1 7 0 11-3Z"/><path d="M5 21 16 10"/></svg>
@@ -54,7 +55,7 @@ function Sidebar() {
 
 function Topbar() {
   const { pathname } = useLocation()
-  const tab = TABS.find((t) => t.path === pathname) ?? TABS[0]
+  const tab = TABS.findLast((t) => pathname.startsWith(t.path)) ?? TABS[0]
   return (
     <header className="topbar">
       <div className="breadcrumb">
@@ -108,10 +109,16 @@ export default function App() {
         <Topbar />
         <main>
           <Routes>
+            <Route path="/rentals/new" element={<NewRental />} />
             {TABS.map(({ path, en, am }) => (
               <Route key={path} path={path} element={
                 <>
                   <Screen en={en} am={am} />
+                  {(path === '/' || path === '/rentals') && (
+                    <Link to="/rentals/new" className="new-rental-link">
+                      + New rental · <span lang="am">አዲስ ኪራይ</span>
+                    </Link>
+                  )}
                   {path === '/settings' && (
                     <>
                       <UploadTest />
